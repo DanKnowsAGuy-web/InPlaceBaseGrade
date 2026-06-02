@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="In-Place BaseGrade — A structural base-building process delivered as a liquid. Cross-linking and load distribution. Verified by AASHTO-accredited laboratories and the US Army Corps of Engineers.">
+<meta property="og:title" content="In-Place BaseGrade — Structural Base Construction">
+<meta property="og:description" content="The ground beneath your project is not your greatest liability. It is your greatest asset.">
+<title>In-Place BaseGrade — Structural Base Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Barlow:opsz,wght@6..14,300;6..14,400;6..14,500;6..14,600&family=Barlow+Condensed:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1c1a17;--ink-warm:#38322c;--ink-mid:#584f46;--ink-light:#7a6e64;
+  --bronze:#9a7232;--bronze-light:#c4963e;--bronze-pale:#eacc88;
+  --earth:#5e4e3c;--earth-dark:#3e3028;
+  --stone:#e8e2d8;--stone-light:#f4f0e8;--stone-mid:#d4ccc0;--stone-dark:#b8ae9e;
+  --sage:#384e34;--sage-light:#567050;
+  --rust:#782e18;--rust-light:#b05438;--warm-red:#f08060;
+  --page:#f6f2ec;--nav-h:68px;--max-w:1160px;
+  --col:clamp(24px,5vw,64px);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:var(--page);color:var(--ink);font-size:clamp(17px,1.6vw,18px);line-height:1.78;overflow-x:hidden;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{color:inherit;text-decoration:none;}
+
+/* ============================================================
+   MOTION SYSTEM — COMPACTION LANGUAGE
+   Everything presses forward from behind and finds its density.
+   The viewer is the compactor. Material arrives diffuse, settles solid.
+   ============================================================ */
+
+/* --- BODY ELEMENTS — forward from behind, no vertical movement --- */
+.reveal{
+  opacity:0;
+  transform:scale(1.04);
+  transition:opacity 2s cubic-bezier(.16,1,.3,1),
+             transform 2s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible{ opacity:1; transform:scale(1); }
+
+.reveal-left{
+  opacity:0;
+  transform:scale(1.04) translateX(-8px);
+  transition:opacity 2s cubic-bezier(.16,1,.3,1),
+             transform 2s cubic-bezier(.16,1,.3,1);
+}
+.reveal-left.visible{ opacity:1; transform:scale(1) translateX(0); }
+
+.reveal-right{
+  opacity:0;
+  transform:scale(1.04) translateX(8px);
+  transition:opacity 2s cubic-bezier(.16,1,.3,1),
+             transform 2s cubic-bezier(.16,1,.3,1);
+}
+.reveal-right.visible{ opacity:1; transform:scale(1) translateX(0); }
+
+/* Case study blocks — heavier, slower press */
+.reveal-scale{
+  opacity:0;
+  transform:scale(1.06);
+  transition:opacity 2.6s cubic-bezier(.16,1,.3,1),
+             transform 2.6s cubic-bezier(.16,1,.3,1);
+}
+.reveal-scale.visible{ opacity:1; transform:scale(1); }
+
+/* Stagger groups */
+.stagger>*{
+  opacity:0;
+  transform:scale(1.04);
+  transition:opacity 1.8s cubic-bezier(.16,1,.3,1),
+             transform 1.8s cubic-bezier(.16,1,.3,1);
+}
+.stagger.visible>*:nth-child(1){ opacity:1; transform:scale(1); transition-delay:.00s; }
+.stagger.visible>*:nth-child(2){ opacity:1; transform:scale(1); transition-delay:.20s; }
+.stagger.visible>*:nth-child(3){ opacity:1; transform:scale(1); transition-delay:.40s; }
+.stagger.visible>*:nth-child(4){ opacity:1; transform:scale(1); transition-delay:.60s; }
+
+/* --- HEADINGS — pressed down from above --- */
+h2.reveal{
+  opacity:0;
+  transform:scale(1.02) translateY(-10px);
+  transition:opacity 1s cubic-bezier(.16,1,.3,1),
+             transform 2s cubic-bezier(.34,1.5,.64,1);
+}
+h2.reveal.visible{ opacity:1; transform:scale(1) translateY(0); }
+
+/* --- DATA CARDS — two-stage: forward press then compactor squeeze --- */
+.dc.reveal{
+  opacity:0;
+  transform:scale(1.05);
+  transition:opacity 1.6s cubic-bezier(.16,1,.3,1),
+             transform 1.6s cubic-bezier(.16,1,.3,1);
+}
+.dc.reveal.visible{
+  opacity:1;
+  transform:scale(1);
+  animation:dc-squeeze 1.1s cubic-bezier(.16,1,.3,1) 1s both;
+}
+@keyframes dc-squeeze{
+  0%   { transform:scaleY(1) scaleX(1); }
+  32%  { transform:scaleY(.93) scaleX(1.03); }
+  58%  { transform:scaleY(.93) scaleX(1.03); }
+  80%  { transform:scaleY(1.025) scaleX(.997); }
+  100% { transform:scaleY(1) scaleX(1); }
+}
+
+
+
+/* --- MARSHALL BARS --- */
+.tr-bar{height:100%;width:0%;transition:width 1.8s cubic-bezier(.16,1,.3,1);}
+.tr-bar.bar-rust  {background:var(--rust-light);}
+.tr-bar.bar-bronze{background:var(--bronze-light);transition-duration:1.8s;transition-delay:.8s;}
+.tr-bar.bar-sage  {background:var(--sage-light);  transition-duration:2.4s;transition-delay:1.8s;}
+.tb.animated .tr-bar.bar-rust  {width:0%;}
+.tb.animated .tr-bar.bar-bronze{width:92%;}
+.tb.animated .tr-bar.bar-sage  {width:100%;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(28,26,23,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05);z-index:100;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--bronze),var(--bronze-light) 50%,var(--bronze));}
+.nav-inner{height:100%;max-width:var(--max-w);margin:0 auto;padding:0 var(--col);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo img{height:36px;width:auto;object-fit:contain;}
+.nav-logo img:not(.loaded){display:none;}
+.nav-wordmark{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:600;color:#fff;letter-spacing:.04em;line-height:1;}
+.nav-wordmark span{display:block;font-family:'Barlow',sans-serif;font-size:14px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-light);margin-top:3px;}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none;}
+.nav-links a{font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72);transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px;min-width:44px;min-height:44px;background:none;border:none;justify-content:center;align-items:center;}
+.nav-hamburger span{display:block;width:24px;height:2px;background:rgba(255,255,255,.7);transition:all .3s;}
+.nav-mobile{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(28,26,23,.98);padding:20px var(--col);border-bottom:1px solid rgba(255,255,255,.06);z-index:99;}
+.nav-mobile.open{display:block;}
+.nav-mobile ul{list-style:none;}
+.nav-mobile ul li{border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-mobile ul li a{display:block;padding:15px 0;font-size:17px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.82);}
+
+/* COVER */
+#cover{background:var(--ink);min-height:100vh;padding-top:var(--nav-h);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;}
+#cover::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 80% at 40% 20%,rgba(62,48,40,0) 0%,rgba(10,8,6,.55) 100%);}
+#cover::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:200px 200px;}
+.cover-diagonal{position:absolute;top:0;right:0;width:40%;height:100%;background:linear-gradient(135deg,transparent 60%,rgba(154,114,50,.04) 100%);pointer-events:none;}
+.cover-inner{position:relative;z-index:2;padding:clamp(48px,8vw,96px) var(--col) clamp(48px,7vw,80px);max-width:var(--max-w);margin:0 auto;width:100%;}
+.cover-eyebrow{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-light);margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+.cover-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--bronze-light);}
+.cover-h1{font-family:'Playfair Display',serif;font-size:clamp(52px,9.5vw,100px);line-height:1.02;letter-spacing:-.03em;color:#fff;font-weight:800;margin-bottom:10px;}
+.cover-h1 em{font-style:italic;color:var(--bronze-pale);}
+.cover-sub{font-size:clamp(17px,2.2vw,21px);color:rgba(255,255,255,.88);font-weight:400;line-height:1.6;max-width:660px;margin-bottom:10px;}
+.cover-sub strong{color:#fff;font-weight:500;}
+.cover-rule{width:0;height:2px;background:var(--bronze);margin:28px 0;transition:width 1s cubic-bezier(.16,1,.3,1);}
+.cover-rule.visible{width:48px;}
+
+/* SLIDER */
+.cover-slider-wrap{max-width:720px;margin-bottom:44px;}
+.cover-slider-question{font-size:clamp(17px,2.1vw,20px);color:rgba(255,255,255,.92);margin-bottom:18px;font-style:italic;font-weight:500;line-height:1.45;}
+.cover-range-input{width:100%;height:4px;accent-color:var(--bronze-light);cursor:pointer;margin-bottom:8px;background:rgba(255,255,255,.15);outline:none;border:none;-webkit-appearance:none;appearance:none;}
+.cover-range-input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border-radius:50%;background:var(--bronze-light);cursor:pointer;border:2px solid rgba(255,255,255,.4);}
+.cover-range-input::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--bronze-light);cursor:pointer;border:none;}
+.cover-slider-labels{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.1em;color:rgba(255,255,255,.62);text-transform:uppercase;margin-bottom:18px;}
+.cover-slider-result{padding:22px 28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--bronze);}
+.cover-slider-miles{font-family:'Playfair Display',serif;font-size:clamp(26px,3.5vw,36px);color:#fff;font-weight:700;margin-bottom:8px;line-height:1;}
+.cover-slider-loss{font-size:clamp(17px,1.8vw,18px);color:rgba(255,255,255,.82);line-height:1.72;margin-bottom:14px;}
+.cover-slider-loss strong{color:var(--warm-red);font-weight:700;font-size:clamp(17px,2vw,20px);}
+.cover-slider-cta{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze-light);border-bottom:1px solid rgba(196,150,62,.35);padding:12px 0 2px;min-height:44px;transition:color .2s;}
+.cover-slider-cta:hover{color:var(--bronze-pale);}
+
+/* STATS overlapping hero */
+.cover-stats-outer{position:relative;z-index:4;margin-bottom:-48px;}
+.cover-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);max-width:720px;}
+.cover-stat{padding:28px 20px 22px;background:rgba(20,17,14,.82);backdrop-filter:blur(8px);text-align:center;display:flex;flex-direction:column;align-items:center;}
+.cover-stat-num{font-family:'Playfair Display',serif;font-size:clamp(30px,4.5vw,46px);color:#fff;line-height:1;margin-bottom:8px;font-weight:700;display:flex;align-items:center;gap:5px;justify-content:center;}
+.cover-stat-yrs{font-family:'Barlow Condensed',sans-serif;font-size:clamp(14px,2vw,20px);font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.7);}
+.cover-stat-upto{display:inline-flex;flex-direction:column;justify-content:center;gap:0;margin-right:2px;align-self:center;}
+.cover-stat-upto span{font-family:'DM Mono',monospace;font-size:8px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);line-height:1.3;display:block;}
+.cover-stat-unit{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:4px;}
+.cover-stat-sub{font-size:13px;color:rgba(255,255,255,.65);line-height:1.55;letter-spacing:.02em;}
+
+/* HERO SPLIT */
+#hero-split{display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:3;padding-top:48px;background:var(--ink);}
+.hero-panel{height:clamp(260px,38vw,440px);position:relative;overflow:hidden;background:#1a1410;}
+.hero-panel.hero-intact{background:#141a10;}
+.hero-panel img{transition:transform .5s ease;}
+.hero-panel:hover img{transform:scale(1.04);}
+.hero-ph{position:absolute;inset:14px;border:1px dashed rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.hero-ph-icon{font-size:28px;opacity:.12;}
+.hero-ph-text{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2);text-align:center;line-height:1.7;padding:0 16px;}
+.hero-caption-bar{position:absolute;bottom:0;left:0;right:0;padding:14px 20px;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 100%);}
+.hero-damaged .hero-caption-bar{border-top:2px solid var(--rust-light);}
+.hero-intact .hero-caption-bar{border-top:2px solid var(--sage-light);}
+.hero-caption-title{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;}
+.hero-damaged .hero-caption-title{color:var(--rust-light);}
+.hero-intact .hero-caption-title{color:var(--sage-light);}
+.hero-caption-sub{font-size:15px;color:rgba(255,255,255,.78);margin-top:3px;}
+.hero-bottom-bar{background:rgba(0,0,0,.85);text-align:center;padding:18px 28px;font-size:17px;color:rgba(255,255,255,.78);font-style:italic;border-top:1px solid rgba(255,255,255,.04);grid-column:1/-1;letter-spacing:.01em;}
+
+/* LAYOUT */
+.container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 var(--col);}
+.section-num-outer{position:relative;}
+.section-ghost-num{position:absolute;left:calc(var(--col) - 8px);top:-8px;font-family:'Playfair Display',serif;font-size:clamp(80px,12vw,140px);font-weight:800;line-height:1;color:rgba(0,0,0,.04);pointer-events:none;user-select:none;letter-spacing:-.04em;}
+.section-dark .section-ghost-num,.section-earth .section-ghost-num{color:rgba(255,255,255,.05);}
+.section{padding:clamp(64px,9vw,100px) 0;position:relative;}
+.section-alt{background:var(--stone-light);}
+.section-dark{background:var(--ink);}
+.section-earth{background:var(--earth);}
+.section-stone{background:var(--stone);}
+.section-dark::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:200px 200px;}
+
+.eyebrow{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#7a5a28;margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.eyebrow::before{content:'';display:block;width:20px;height:1px;background:#7a5a28;flex-shrink:0;}
+.section-dark .eyebrow{color:var(--bronze-light);}
+.section-dark .eyebrow::before{background:var(--bronze-light);}
+.section-earth .eyebrow{color:rgba(255,255,255,.7);}
+.section-earth .eyebrow::before{background:rgba(255,255,255,.45);}
+
+h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4.5vw,44px);line-height:1.1;letter-spacing:-.02em;margin-bottom:24px;color:var(--ink);font-weight:700;}
+.section-dark h2{color:#fff;}
+.section-earth h2{color:#fff;}
+h3{font-family:'Barlow',sans-serif;font-size:18px;font-weight:600;color:var(--bronze);margin-bottom:12px;margin-top:40px;}
+.section-dark h3{color:var(--bronze-light);}
+.section-earth h3{color:rgba(255,255,255,.88);}
+p{margin-bottom:1.1rem;color:var(--ink-mid);line-height:1.8;}
+.section-dark p{color:rgba(255,255,255,.82);}
+.section-earth p{color:rgba(255,255,255,.85);}
+p:last-child{margin-bottom:0;}
+.lead{font-size:clamp(17px,2.1vw,21px);line-height:1.65;color:var(--ink-warm);font-weight:300;margin-bottom:30px;}
+.section-dark .lead{color:rgba(255,255,255,.9);}
+.section-earth .lead{color:rgba(255,255,255,.95);}
+
+/* PULL QUOTE */
+.pq{border-left:2px solid var(--bronze);padding:14px 0 14px 28px;margin:36px 0;}
+.pq p{font-family:'Playfair Display',serif;font-size:clamp(17px,2.1vw,21px);line-height:1.6;color:var(--ink-warm);font-style:italic;margin:0;font-weight:700;}
+.section-dark .pq{border-color:var(--bronze-light);}
+.section-dark .pq p{color:rgba(255,255,255,.88);}
+.pq cite{display:block;margin-top:12px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);}
+.section-dark .pq cite{color:rgba(255,255,255,.38);}
+
+/* DATA CARDS */
+.data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:32px 0;}
+.dc{background:var(--page);border:1px solid var(--stone-dark);padding:24px 20px;}
+.section-alt .dc{background:#fff;}
+.dc-num{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,40px);line-height:1;color:var(--rust);margin-bottom:10px;font-weight:700;}
+.dc-label{font-size:15px;color:var(--ink-mid);line-height:1.55;}
+.dc-dark{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);}
+.dc-dark .dc-num{color:var(--bronze-pale);}
+.dc-dark .dc-label{color:rgba(255,255,255,.72);}
+
+/* HIGHLIGHT BOX */
+.hbox{background:var(--stone);border-left:3px solid var(--bronze);padding:20px 24px;margin:32px 0;font-size:16px;color:var(--ink-mid);line-height:1.75;}
+.section-dark .hbox{background:rgba(255,255,255,.06);border-color:var(--bronze-light);color:rgba(255,255,255,.78);}
+.section-alt .hbox{background:var(--stone-mid);}
+
+/* CONTRAST GRID */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--stone-dark);margin:32px 0;border:1px solid var(--stone-dark);}
+.cc{padding:28px 24px;background:var(--page);}
+.cc.new{background:var(--ink);}
+.section-alt .cc{background:#fff;}
+.section-alt .cc.new{background:var(--ink);}
+.cc-label{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:16px;}
+.cc.new .cc-label{color:var(--bronze-light);}
+.ci{font-size:17px;color:var(--ink-mid);padding:8px 0;border-bottom:1px solid var(--stone);display:flex;gap:10px;align-items:baseline;line-height:1.6;}
+.cc.new .ci{color:rgba(255,255,255,.72);border-color:rgba(255,255,255,.07);}
+.ci:last-child{border-bottom:none;}
+.ci::before{content:'--';color:var(--stone-dark);font-size:11px;flex-shrink:0;}
+.cc.new .ci::before{content:'>';color:var(--bronze-light);}
+
+/* PROCESS STEPS */
+.ps-wrap{margin:32px 0;}
+.ps{display:flex;gap:22px;margin-bottom:30px;}
+.ps-num{font-family:'Playfair Display',serif;font-size:42px;color:var(--stone-dark);line-height:1;min-width:44px;padding-top:2px;font-weight:700;}
+.section-dark .ps-num{color:rgba(255,255,255,.14);}
+.ps-title{font-weight:600;color:var(--ink-warm);margin-bottom:7px;font-size:20px;}
+.section-dark .ps-title{color:rgba(255,255,255,.95);}
+.ps-desc{font-size:17px;color:var(--ink-mid);margin:0;line-height:1.75;}
+.section-dark .ps-desc{color:rgba(255,255,255,.8);}
+
+/* CASE STUDIES */
+.cs{border:1px solid var(--stone-dark);margin:36px 0;}
+.cs-head{background:var(--ink-warm);color:#fff;padding:18px 26px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--bronze);}
+.cs-loc{font-size:17px;font-weight:600;letter-spacing:.02em;}
+.cs-type{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78);}
+.cs-body{padding:26px;background:var(--page);}
+.section-alt .cs-body{background:#fff;}
+.cs-body>p{font-size:17px;margin-bottom:14px;color:var(--ink-mid);}
+.cs-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;}
+.cs-img-slot{height:140px;position:relative;overflow:hidden;background:var(--stone);}
+.section-alt .cs-img-slot{background:var(--stone-mid);}
+.cs-img-ph{position:absolute;inset:8px;border:1px dashed var(--stone-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.cs-img-ph-icon{font-size:18px;color:var(--stone-dark);}
+.cs-img-ph-label{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mid);text-align:center;line-height:1.6;padding:0 8px;}
+.cs-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--stone-dark);margin-top:18px;}
+.cs-result{background:var(--page);padding:16px 18px;}
+.section-alt .cs-result{background:#fff;}
+.cs-result-val{font-family:'Playfair Display',serif;font-size:24px;color:var(--rust);margin-bottom:4px;font-weight:700;}
+.cs-result-label{font-size:14px;color:var(--ink-mid);line-height:1.55;}
+
+/* CREDENTIALS */
+.cred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:32px 0;}
+.cred{border:1px solid var(--stone-dark);border-top:2px solid var(--bronze);padding:22px 20px;background:var(--page);}
+.section-alt .cred{background:#fff;}
+.cred-org{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#7a5a28;margin-bottom:10px;}
+.cred-title{font-size:17px;font-weight:600;color:var(--ink-warm);line-height:1.45;margin-bottom:8px;}
+.cred-detail{font-size:17px;color:var(--ink-mid);line-height:1.65;}
+
+/* MARSHALL TEST */
+.tb{background:var(--ink);padding:28px;margin:32px 0;border-left:3px solid var(--bronze);position:relative;}
+.tb::after{content:'';position:absolute;inset:0;background-image:var(--grain);background-size:200px 200px;pointer-events:none;}
+.tb-label{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze-light);margin-bottom:24px;position:relative;z-index:1;}
+.tr{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap;position:relative;z-index:1;}
+.tr:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.tr-name{font-size:17px;color:rgba(255,255,255,.82);flex:0 0 200px;line-height:1.55;}
+.tr-val-wrap{flex:0 0 90px;}
+.tr-val{font-family:'Playfair Display',serif;font-size:28px;color:#fff;font-weight:700;line-height:1;}
+.tr-val em{font-style:normal;font-size:14px;color:var(--bronze-light);display:block;margin-top:2px;}
+.tr-bar-wrap{flex:1;height:8px;background:rgba(255,255,255,.08);min-width:80px;overflow:hidden;}
+.tr-bar{height:100%;width:0%;transition:width 1.8s cubic-bezier(.16,1,.3,1);}
+.tr-bar.bar-rust{background:var(--rust-light);}
+.tr-bar.bar-bronze{background:var(--bronze-light);transition-duration:1.8s;transition-delay:.8s;}
+.tr-bar.bar-sage{background:var(--sage-light);transition-duration:2.4s;transition-delay:1.8s;}
+.tb.animated .tr-bar.bar-rust{width:0%;}
+.tb.animated .tr-bar.bar-bronze{width:92%;}
+.tb.animated .tr-bar.bar-sage{width:100%;}
+.tr-axis{display:flex;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.08em;color:rgba(255,255,255,.62);text-transform:uppercase;position:relative;z-index:1;flex-wrap:wrap;gap:8px;}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;margin:28px 0;}
+.lt{width:100%;border-collapse:collapse;font-size:17px;min-width:480px;}
+.lt thead tr{border-bottom:2px solid var(--stone-dark);}
+.lt th{text-align:left;padding:10px 14px;font-size:14px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mid);font-weight:500;white-space:nowrap;}
+.lt td{padding:11px 14px;border-bottom:1px solid var(--stone);color:var(--ink-mid);}
+.lt td.s{font-weight:600;color:var(--rust);}
+.lt tr:last-child td{border-bottom:none;}
+.lt tr.hl td{background:rgba(154,114,50,.06);}
+.compare-wrap{overflow-x:auto;margin:32px 0;}
+.ct{width:100%;border-collapse:collapse;font-size:17px;min-width:620px;}
+.ct th{background:var(--ink-warm);color:rgba(255,255,255,.9);padding:12px 16px;text-align:left;font-weight:500;letter-spacing:.04em;font-size:14px;}
+.ct th:first-child{background:var(--earth);}
+.ct th:nth-child(2){background:var(--ink);border-bottom:2px solid var(--bronze);}
+.ct td{padding:12px 16px;border-bottom:1px solid var(--stone-dark);color:var(--ink-mid);vertical-align:top;line-height:1.55;}
+.ct tr:last-child td{border-bottom:none;}
+.ct td:first-child{font-weight:600;color:var(--ink-warm);font-size:17px;}
+.ct td:nth-child(2){background:rgba(154,114,50,.04);}
+.good{color:var(--sage);}
+.bad{color:var(--rust-light);}
+.neutral{color:var(--ink-mid);}
+
+/* SPEC ROWS */
+.sr{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--stone-dark);font-size:17px;gap:16px;flex-wrap:wrap;}
+.sr:last-child{border-bottom:none;}
+.sr-label{color:var(--ink-mid);}
+.sr-val{color:var(--ink-warm);font-weight:600;text-align:right;}
+
+/* PERSONA GRID */
+.persona-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:40px 0;}
+.persona{border:1px solid var(--stone-dark);border-top:4px solid var(--bronze);padding:32px 28px;background:var(--page);}
+.section-alt .persona{background:#fff;}
+.persona:nth-child(even){margin-top:24px;}
+.persona-role{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,28px);font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.15;letter-spacing:-.01em;}
+.persona-statement{font-size:17px;color:#7a5a28;font-style:italic;line-height:1.65;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--stone-dark);font-weight:500;}
+.persona-state-label{display:inline-block;font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;margin-bottom:10px;font-weight:500;}
+.persona-state-label.before{background:rgba(176,84,56,.1);color:var(--rust-light);border:1px solid rgba(176,84,56,.22);}
+.persona-state-label.after{background:rgba(86,112,80,.1);color:var(--sage-light);border:1px solid rgba(86,112,80,.22);}
+.persona-before{font-size:17px;color:var(--ink-mid);margin-bottom:20px;line-height:1.75;padding-bottom:20px;border-bottom:1px solid var(--stone-dark);}
+.persona-after{font-size:17px;color:var(--ink-warm);line-height:1.75;}
+
+/* PREMISE LINE */
+.cover-premise-moved{font-size:17px;color:var(--ink-mid);line-height:1.75;font-style:italic;margin-bottom:28px;padding:18px 22px;border-left:2px solid var(--bronze);background:var(--stone);}
+
+/* OFFER */
+#offer{background:var(--ink-warm);padding:clamp(64px,9vw,100px) 0;position:relative;overflow:hidden;border-top:3px solid var(--bronze);}
+#offer::before{content:'';position:absolute;inset:0;background-image:var(--grain);background-size:200px 200px;pointer-events:none;}
+#offer::after{content:'';position:absolute;top:0;right:0;width:45%;height:100%;background:linear-gradient(135deg,transparent 50%,rgba(154,114,50,.05) 100%);pointer-events:none;z-index:1;}
+.offer-inner{position:relative;z-index:2;}
+#offer h2{color:#fff;max-width:660px;}
+#offer h2 em{font-style:italic;color:var(--bronze-pale);}
+#offer .lead{color:rgba(255,255,255,.88);}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:40px 0;}
+.offer-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:28px 26px;}
+.offer-card.featured{background:rgba(154,114,50,.14);border-color:var(--bronze);}
+.offer-badge{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze-light);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.offer-badge::before{content:'';display:block;width:12px;height:1px;background:var(--bronze-light);}
+.offer-card.featured .offer-badge{color:var(--bronze-pale);}
+.offer-card.featured .offer-badge::before{background:var(--bronze-pale);}
+.offer-title{font-family:'Playfair Display',serif;font-size:21px;color:#fff;margin-bottom:12px;font-weight:700;line-height:1.25;}
+.offer-desc{font-size:17px;color:rgba(255,255,255,.78);line-height:1.72;}
+.offer-items{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);}
+.offer-item{font-size:17px;color:rgba(255,255,255,.82);padding:7px 0;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.6;}
+.offer-item:last-child{border-bottom:none;}
+.offer-item::before{content:'v';color:var(--sage-light);font-size:12px;flex-shrink:0;}
+.offer-cta-block{display:flex;align-items:center;gap:28px;margin-top:44px;padding-top:40px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;}
+.offer-cta-text{flex:1;min-width:220px;}
+.offer-cta-headline{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,26px);color:#fff;font-weight:700;margin-bottom:10px;}
+.offer-cta-sub{font-size:17px;color:rgba(255,255,255,.82);line-height:1.72;}
+.offer-cta-btn{background:var(--bronze);color:#fff;font-family:'Barlow',sans-serif;font-weight:600;font-size:16px;letter-spacing:.08em;text-transform:uppercase;padding:18px 36px;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .2s;display:inline-block;min-height:48px;}
+.offer-cta-btn:hover{background:var(--bronze-light);}
+.offer-guarantee{margin-top:32px;padding:28px 28px 24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--bronze-light);}
+.offer-guarantee-badge{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-light);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.offer-guarantee-badge::before{content:'';display:block;width:16px;height:1px;background:var(--bronze-light);}
+.offer-guarantee-statement{font-size:17px;color:rgba(255,255,255,.88);line-height:1.78;margin-bottom:14px;}
+.offer-guarantee-note{font-size:14px;color:rgba(255,255,255,.68);line-height:1.65;font-style:italic;margin-bottom:0;}
+.offer-scarcity{margin-top:24px;font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.1em;color:rgba(255,255,255,.68);text-transform:uppercase;text-align:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);}
+
+/* CALCULATOR */
+#calculator{background:var(--ink);padding:clamp(64px,9vw,100px) 0;position:relative;}
+#calculator::before{content:'';position:absolute;inset:0;background-image:var(--grain);background-size:200px 200px;pointer-events:none;}
+.calc-inner{position:relative;z-index:1;}
+.calc-embed-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,36px);color:#fff;font-weight:700;line-height:1.15;margin-bottom:10px;}
+.calc-embed-title em{font-style:italic;color:var(--bronze-pale);}
+.calc-embed-sub{font-size:17px;color:rgba(255,255,255,.78);line-height:1.72;max-width:580px;margin-bottom:24px;}
+.calc-embed-link{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze-light);border-bottom:1px solid rgba(196,150,62,.3);padding:12px 0 2px;min-height:44px;margin-bottom:20px;transition:color .2s;}
+.calc-embed-link:hover{color:var(--bronze-pale);}
+.calc-iframe-wrap{border:1px solid rgba(255,255,255,.08);border-top:2px solid var(--bronze);background:#fff;}
+.calc-iframe-wrap iframe{display:block;width:100%;height:900px;border:none;}
+.calc-mobile-note{margin-top:14px;font-size:17px;color:rgba(255,255,255,.68);font-style:italic;text-align:center;}
+.calc-mobile-note a{color:var(--bronze-light);text-decoration:underline;}
+
+/* FOOTER */
+footer{background:var(--ink);padding:48px 0 36px;border-top:3px solid var(--bronze);position:relative;}
+footer::before{content:'';position:absolute;inset:0;background-image:var(--grain);background-size:200px 200px;pointer-events:none;}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:36px;flex-wrap:wrap;position:relative;z-index:1;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:20px;color:#fff;font-weight:700;margin-bottom:8px;}
+.footer-brand em{font-style:italic;color:var(--bronze-pale);}
+.footer-tag{font-size:17px;color:rgba(255,255,255,.68);font-style:italic;margin-bottom:14px;}
+.footer-cred{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);}
+.footer-disclaimer{font-size:14px;color:rgba(255,255,255,.68);max-width:380px;line-height:1.72;font-style:italic;}
+.footer-copy{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.58);margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);position:relative;z-index:1;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  :root{--col:28px;}
+  .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+  .cover-stats{grid-template-columns:1fr 1fr;max-width:100%;}
+  .cg{grid-template-columns:1fr;}
+  .cc.new{border-top:none;}
+  .offer-grid{grid-template-columns:1fr;}
+  .calc-iframe-wrap iframe{height:1100px;}
+  .section-ghost-num{font-size:80px;left:calc(var(--col) - 4px);}
+  .persona:nth-child(even){margin-top:0;}
+}
+@media(max-width:640px){
+  :root{--col:20px;--nav-h:60px;}
+  .nav-wordmark span{display:none;}
+  .section{padding:56px 0;}
+  .cover-stats{grid-template-columns:1fr;}
+  .cover-stats-outer{margin-bottom:-32px;}
+  #hero-split{grid-template-columns:1fr;padding-top:32px;}
+  .hero-panel{height:220px;}
+  .hero-bottom-bar{grid-column:auto;font-size:14px;}
+  .cs-imgs{grid-template-columns:1fr 1fr;}
+  .cs-img-slot{height:110px;}
+  .persona-grid{grid-template-columns:1fr;}
+  .cred-grid{grid-template-columns:1fr;}
+  .data-grid{grid-template-columns:1fr 1fr;}
+  .tr-name{flex:0 0 100%;}
+  .offer-cta-block{flex-direction:column;align-items:flex-start;}
+  .footer-inner{flex-direction:column;}
+  .footer-disclaimer{max-width:100%;}
+  .calc-iframe-wrap iframe{height:1400px;}
+  .section-ghost-num{display:none;}
+}
+@media(max-width:400px){
+  :root{--col:16px;}
+  .cover-h1{font-size:38px;}
+  .data-grid{grid-template-columns:1fr;}
+  .cs-imgs{grid-template-columns:1fr;}
+}
+
+/* ============================================================
+   FLOATING ACTION BUTTON — Text a Strategist
+   ============================================================ */
+
+/* entrance: slides up from below on load */
+@keyframes fab-enter {
+  from { transform: translateY(120px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* pulse ring — draws attention every 3s */
+@keyframes fab-pulse {
+  0%   { box-shadow: 0 4px 28px rgba(154,116,53,.50), 0 2px 6px rgba(0,0,0,.30), 0 0 0 0   rgba(154,116,53,.55); }
+  60%  { box-shadow: 0 4px 28px rgba(154,116,53,.50), 0 2px 6px rgba(0,0,0,.30), 0 0 0 14px rgba(154,116,53,.0);  }
+  100% { box-shadow: 0 4px 28px rgba(154,116,53,.50), 0 2px 6px rgba(0,0,0,.30), 0 0 0 14px rgba(154,116,53,.0);  }
+}
+
+.fab {
+  position: fixed;
+  right: clamp(12px, 4vw, 28px);
+  bottom: 24px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px 0 14px;
+  height: 58px;
+  max-width: calc(100vw - clamp(24px, 8vw, 56px));
+  background: #9a7435;
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: 0 4px 28px rgba(154,116,53,.50), 0 2px 6px rgba(0,0,0,.30);
+  cursor: pointer;
+  /* entrance */
+  opacity: 0;
+  transform: translateY(120px);
+  animation: fab-enter .7s cubic-bezier(.22,1,.36,1) .7s forwards,
+             fab-pulse 3s ease-in-out 2s infinite;
+  transition: background .2s, transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s;
+  /* touch target */
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.fab:hover {
+  background: #c49a4a;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 32px rgba(154,116,53,.60), 0 3px 8px rgba(0,0,0,.32);
+}
+
+.fab-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fab-label {
+  font-family: 'Barlow', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.fab-sublabel {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,.88);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* mobile */
+@media (max-width: 600px) {
+  .fab {
+    height: 52px;
+    padding: 0 14px 0 12px;
+  }
+  .fab-label {
+    font-size: 15px;
+  }
+  .fab-sublabel {
+    font-size: 10px;
+  }
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .fab:hover {
+    transform: none;
+  }
+}
+
+/* ── NAV FAB BUTTON ── */
+.nav-text-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  background: #9a7435;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background .2s;
+  flex-shrink: 0;
+  min-height: 44px;
+}
+.nav-text-btn:hover { background: #c49a4a; }
+
+.nav-text-btn-label-full  { display: inline; }
+.nav-text-btn-label-short { display: none;   }
+
+@media (max-width: 600px) {
+  .nav-text-btn-label-full  { display: none;   }
+  .nav-text-btn-label-short { display: inline; }
+  .nav-text-btn { padding: 0 10px; gap: 5px; }
+}
+
+/* ============================================================
+   LAYER STRIPE — pavement cross-section divider
+   Five bands, surface to native soil, light to dark.
+   Used between every major section (static) and at cover
+   bottom (animated in from left on load).
+   ============================================================ */
+
+.layer-stripe {
+  display: flex;
+  width: 100%;
+  height: 8px;
+}
+.layer-stripe span { flex: 1; }
+.layer-stripe .ls1 { background: #c49a4a; }
+.layer-stripe .ls2 { background: #9a7435; }
+.layer-stripe .ls3 { background: #6e5428; }
+.layer-stripe .ls4 { background: #4a3820; }
+.layer-stripe .ls5 { background: #2a2018; }
+
+/* Cover version — bands animate in from left, staggered */
+.layer-stripe.cover-stripe span {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(.22,1,.36,1);
+}
+.layer-stripe.cover-stripe.visible span { transform: scaleX(1); }
+.layer-stripe.cover-stripe.visible .ls1 { transition-delay: 1.1s; }
+.layer-stripe.cover-stripe.visible .ls2 { transition-delay: 1.2s; }
+.layer-stripe.cover-stripe.visible .ls3 { transition-delay: 1.3s; }
+.layer-stripe.cover-stripe.visible .ls4 { transition-delay: 1.4s; }
+.layer-stripe.cover-stripe.visible .ls5 { transition-delay: 1.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-stripe.cover-stripe span { transform: scaleX(1); transition: none; }
+}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="images/logo.png" alt="In-Place BaseGrade" id="nav-logo-img">
+      <div class="nav-wordmark">IN-PLACE<span>BaseGrade</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#problem">The Problem</a></li>
+      <li><a href="#mechanism">How It Works</a></li>
+      <li><a href="#verification">Verification</a></li>
+      <li><a href="#results">Field Results</a></li>
+      <li><a href="#calculator">Savings Calculator</a></li>
+    </ul>
+    <a href="sms:+18647770688?body=Hi%20Dan%20-%20I%20was%20reviewing%20the%20In-Place%20BaseGrade%20technical%20dossier%20and%20I%27d%20like%20to%20discuss%20a%20potential%20project.%20Can%20we%20connect%3F" class="nav-text-btn" aria-label="Text a Strategist">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      <span class="nav-text-btn-label-full">Text a Strategist</span>
+      <span class="nav-text-btn-label-short">Text Dan</span>
+    </a>
+    <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <ul>
+    <li><a href="#problem"      onclick="closeMobile()">The Problem</a></li>
+    <li><a href="#mechanism"    onclick="closeMobile()">How It Works</a></li>
+    <li><a href="#verification" onclick="closeMobile()">Verification</a></li>
+    <li><a href="#results"      onclick="closeMobile()">Field Results</a></li>
+    <li><a href="#applications" onclick="closeMobile()">Applications</a></li>
+    <li><a href="#calculator"   onclick="closeMobile()">Savings Calculator</a></li>
+  </ul>
+</div>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-diagonal"></div>
+  <div class="cover-inner">
+    <div class="cover-eyebrow" id="ce">Structural base construction — technical reference</div>
+    <h1 class="cover-h1" id="ch1">In-Place<br><em>BaseGrade</em></h1>
+    <p class="cover-sub" id="cs">The ground beneath every road project is either your greatest liability or your primary structural asset. <strong>We build structural base from the soil already there so that you can build roads that last without excavating, importing, or repairing the same failure twice.</strong></p>
+    <div class="cover-rule" id="cr"></div>
+    <div class="cover-slider-wrap" id="cslider">
+      <div class="cover-slider-question">How many miles are you planning to build or reclaim this year?</div>
+      <div class="cover-slider-track">
+        <input type="range" id="cover-miles-slider" min="1" max="100" value="15" step="1" class="cover-range-input" oninput="updateCoverSlider()">
+        <div class="cover-slider-labels"><span>1 mile</span><span>100 miles</span></div>
+      </div>
+      <div class="cover-slider-result">
+        <div class="cover-slider-miles" id="cover-slider-miles">15 miles</div>
+        <div class="cover-slider-loss">At that rate, your community is set to absorb an estimated <strong id="cover-slider-low">$7.5M</strong> to <strong id="cover-slider-high">$22.5M</strong> in avoidable waste over the life of those roads — built into the conventional approach before the first truck arrives.</div>
+        <a href="#calculator" class="cover-slider-cta">See where the waste comes from &rarr;</a>
+      </div>
+    </div>
+    <div class="cover-stats-outer" id="cstats">
+      <div class="cover-stats stagger">
+        <div class="cover-stat">
+          <div class="cover-stat-num">125%</div>
+          <div class="cover-stat-unit">CBR ACHIEVED</div>
+        </div>
+        <div class="cover-stat">
+          <div class="cover-stat-num">10+ <span class="cover-stat-yrs">YRS</span></div>
+          <div class="cover-stat-unit">Lab testing</div>
+          <div class="cover-stat-sub">AASHTO accredited<br>Army Corps qualified</div>
+        </div>
+        <div class="cover-stat">
+          <div class="cover-stat-num"><span class="cover-stat-upto"><span>UP</span><span>TO</span></span>18 <span class="cover-stat-yrs">YRS</span></div>
+          <div class="cover-stat-unit">Zero maintenance*</div>
+          <div class="cover-stat-sub">*Field documentation on file</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="layer-stripe cover-stripe" id="cover-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+</section>
+
+<!-- HERO SPLIT -->
+<div id="hero-split">
+  <div class="hero-panel hero-damaged">
+    <img src="images/peru-untreated-yr5.jpg" alt="Untreated road year 5" onerror="this.style.display='none'">
+    <div class="hero-ph"><div class="hero-ph-icon">&#128247;</div><div class="hero-ph-text">Photo placeholder<br>Untreated road &mdash; Cerro Colorado, Peru &mdash; Year 5</div></div>
+    <div class="hero-caption-bar"><div class="hero-caption-title">Untreated &mdash; year 5</div><div class="hero-caption-sub">Extensive cracking, deep potholes, structural failure</div></div>
+  </div>
+  <div class="hero-panel hero-intact">
+    <img src="images/peru-treated-yr5.jpg" alt="Treated section year 5" onerror="this.style.display='none'">
+    <div class="hero-ph"><div class="hero-ph-icon">&#128247;</div><div class="hero-ph-text">Photo placeholder<br>In-Place BaseGrade treated &mdash; Cerro Colorado, Peru &mdash; Year 5</div></div>
+    <div class="hero-caption-bar"><div class="hero-caption-title">In-Place BaseGrade &mdash; year 5</div><div class="hero-caption-sub">Single superficial crack. Foundation intact.</div></div>
+  </div>
+  <div class="hero-bottom-bar reveal">Same road. Same climate. Same traffic. Same five years. The only variable was what was done below the surface.</div>
+</div>
+
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- PERSONAS -->
+<section id="personas" class="section section-stone">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">YOU</div>
+    <div class="eyebrow reveal">This is what it looks like for you...</div>
+    <h2 class="reveal">Whoever you are in this project, the ground beneath it is your biggest lever.</h2>
+    <p class="lead reveal">The four people who make road projects happen each have a different problem. In-Place BaseGrade solves all of them at the same source.</p>
+    <div class="persona-grid stagger">
+      <div class="persona">
+        <div class="persona-role">Public Works Director</div>
+        <div class="persona-statement">We address road failure at the foundation so that you can present a program that costs less every year without explaining to your commission why the same road needs work again.</div>
+        <span class="persona-state-label before">Before</span>
+        <div class="persona-before">You are presenting a road maintenance budget that grows every year to a county commission that wants it to shrink. You are defending patches that fail on a two-to-four-year cycle. You are explaining why the same road needs work again.</div>
+        <span class="persona-state-label after">After</span>
+        <div class="persona-after">You are presenting a 10-year road program with documented cost reductions, extended lifecycles, and a methodology validated by AASHTO-accredited laboratories and the US Army Corps of Engineers. The road pays for itself through what it stops costing.</div>
+      </div>
+      <div class="persona">
+        <div class="persona-role">Road Construction Contractor</div>
+        <div class="persona-statement">We turn native soil into certified structural base so that you can finish jobs faster and bid more competitively without importing aggregate, mobilizing specialty crews, or competing on price alone.</div>
+        <span class="persona-state-label before">Before</span>
+        <div class="persona-before">You are bidding against contractors using the same equipment, the same imported aggregate, and the same process. Margins are thin. Every job looks like every other job. The only lever is price.</div>
+        <span class="persona-state-label after">After</span>
+        <div class="persona-after">You are completing a one-mile reclamation in two days while competitors are still mobilizing. You are bidding new construction with zero imported aggregate and a dramatically thinner wear course. Your crew does the work with what is already on site.</div>
+      </div>
+      <div class="persona">
+        <div class="persona-role">Civil Engineer</div>
+        <div class="persona-statement">We deliver a cross-linking, load-distributing mechanism backed by AASHTO-accredited test data so that you can specify structural performance across any soil type without designing around material limitations.</div>
+        <span class="persona-state-label before">Before</span>
+        <div class="persona-before">You are designing around the limitations of what conventional approaches can do with the soils on site. Poor native soil means more base, more aggregate, more cost — and a brittle result that reflects cracks upward within a few years of opening.</div>
+        <span class="persona-state-label after">After</span>
+        <div class="persona-after">You are specifying a cross-linking, load-distributing mechanism backed by 10 years of AASHTO-accredited test data that works across the full AASHTO soil spectrum — including soils that conventional approaches reject entirely. The structural math changes at every layer above it.</div>
+      </div>
+      <div class="persona">
+        <div class="persona-role">County Commissioner</div>
+        <div class="persona-statement">We stop road failure at its source so that your infrastructure budget compounds in value over time without funding the same repair cycle your constituents keep noticing.</div>
+        <span class="persona-state-label before">Before</span>
+        <div class="persona-before">You are approving road budgets that never seem to hold. The same roads come back for funding on a cycle that constituents notice and remember. You are managing a liability, not an asset.</div>
+        <span class="persona-state-label after">After</span>
+        <div class="persona-after">You are approving a program that addresses the source of road failure instead of the symptom. The infrastructure your community depends on becomes a renewable asset — one that compounds in value rather than depreciating toward the next replacement cycle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1 THE PROBLEM -->
+<section id="problem" class="section section-alt">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">01</div>
+    <div class="eyebrow reveal">01 &mdash; The problem</div>
+    <h2 class="reveal">The industry has normalized a structural accounting error</h2>
+    <p class="lead reveal">78% of road failures begin in the foundation. The industry's response has been to keep repairing the surface.</p>
+    <p class="reveal">Every time a vehicle passes over an insufficient base, that base deflects. The surface above cracks. Crews patch it, or apply an overlay. Because the repair never reaches the real problem, the base deflects again. The patch fails. The road deteriorates on a predictable, accelerating cycle.</p>
+    <p class="reveal">This is not an engineering mystery. It is a structural accounting error that has been normalized into standard practice: costs that should be spent once at the foundation are instead paid repeatedly at the surface, compounding across the life of the road.</p>
+    <div class="data-grid stagger">
+      <div class="dc reveal"><div class="dc-num">78%</div><div class="dc-label">Of road failures originate in foundation layers, not at the surface</div></div>
+      <div class="dc reveal"><div class="dc-num">$4&ndash;7</div><div class="dc-label">Saved above for every $1 properly invested in the subgrade</div></div>
+      <div class="dc reveal"><div class="dc-num">82%</div><div class="dc-label">Maximum lifecycle cost increase when subgrade failure goes unaddressed</div></div>
+    </div>
+    <div class="pq reveal">
+      <p>"You cannot fix a foundation problem from the surface down. Every dollar invested in the subgrade saves $4 to $7 across every layer above it over the life of the road."</p>
+      <cite>FHWA Life-Cycle Cost Analysis in Pavement Design &mdash; Publication No. FHWA-SA-98-079</cite>
+    </div>
+    <p class="reveal">The conventional response has been to excavate the weak soil, import engineered aggregate, and rebuild from the ground up &mdash; producing roads that enter the same failure cycle because the underlying soil condition has not been addressed. Only bypassed.</p>
+    <p class="reveal">The soil already there is not the problem to be removed. It is the asset to be engineered.</p>
+  </div>
+</section>
+
+
+</div>
+<!-- SECTION 2 MECHANISM -->
+<section id="mechanism" class="section">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">02</div>
+    <div class="eyebrow reveal">02 &mdash; The mechanism</div>
+    <h2 class="reveal">Cross-linking and load distribution &mdash; not a chemical reaction</h2>
+    <p class="cover-premise-moved reveal">A structural base-building process delivered as a liquid. Not a stabilizer. Not a chemical treatment. A cross-linking, load-distributing mechanism that transforms native soil into engineered structural base &mdash; using the material already on site, with the equipment already on the job.</p>
+    <p class="lead reveal">The distinction matters: the mechanism is physical and structural, not chemical.</p>
+    <p class="reveal">Conventional approaches &mdash; lime, Portland cement, emulsified asphalt &mdash; work by triggering chemical reactions within the soil matrix. Those reactions produce rigid, brittle structures. Under repeated load cycling and thermal movement, brittle structures crack. Those cracks reflect upward through every layer above. The road that appeared solid at year one is cracking by year three.</p>
+    <p class="reveal">In-Place BaseGrade creates cross-linked bonds between soil particles during compaction &mdash; not a chemical reaction that alters the material, but a structural mechanism that connects particles at the load-bearing interface. The result is a semi-flexible, unified structural layer that absorbs load and returns to form rather than fracturing under it.</p>
+    <h3>The structural mechanism</h3>
+    <div class="ps-wrap">
+      <div class="ps reveal"><div class="ps-num">1</div><div><div class="ps-title">Void reduction</div><div class="ps-desc">The formula reduces interstitial space between particles during compaction, increasing structural density without requiring imported fill or engineered aggregate.</div></div></div>
+      <div class="ps reveal"><div class="ps-num">2</div><div><div class="ps-title">Cross-linked particle bonding</div><div class="ps-desc">During compaction, cross-linked bonds form between particles at the load-bearing interface &mdash; particles that function together as a single load-distributing system rather than being held temporarily by a coating.</div></div></div>
+      <div class="ps reveal"><div class="ps-num">3</div><div><div class="ps-title">Semi-flexible load distribution</div><div class="ps-desc">Rigid treatments fracture under load cycling. In-Place BaseGrade creates a layer that absorbs and distributes load while maintaining structural integrity across repeated cycles &mdash; the property responsible for its long-term lifecycle advantage.</div></div></div>
+      <div class="ps reveal"><div class="ps-num">4</div><div><div class="ps-title">A renewable structural asset</div><div class="ps-desc">When the road eventually needs attention, the treated base is reclaimed and retreated using the same material already on site. No excavation. No imported aggregate. No landfill. The structural investment compounds rather than depreciating to zero.</div></div></div>
+    </div>
+    <div class="cg reveal">
+      <div class="cc"><div class="cc-label">Conventional approach</div><div class="ci">Rigid matrix &mdash; brittle under load cycling</div><div class="ci">Cracks reflect upward through surface layers</div><div class="ci">Soil excavated and replaced at end of life</div><div class="ci">Each rebuild requires new imported material</div><div class="ci">Structural investment depreciates to zero</div></div>
+      <div class="cc new"><div class="cc-label">In-Place BaseGrade</div><div class="ci">Semi-flexible matrix &mdash; absorbs load, returns to form</div><div class="ci">Structural layer intact &mdash; minimal reflection cracking</div><div class="ci">Soil stays on site &mdash; reclaimed and retreated in place</div><div class="ci">Same material, same equipment, same process</div><div class="ci">Structural investment compounds over successive cycles</div></div>
+    </div>
+    <h3>Material compatibility &mdash; full AASHTO spectrum</h3>
+    <p class="reveal">Works across the full AASHTO soil classification range: from windblown sands with zero plasticity to expansive clay compositions. Compatible with native soils, recycled asphalt pavement (RAP), dense-graded aggregates, and mixed compositions. No material needs to leave the site. No material needs to arrive.</p>
+    <div class="hbox reveal">When combined with Portland cement at less than 5% for Full Depth Reclamation at minimum 12-inch depths, In-Place BaseGrade yields compressive strengths in the 5,000&ndash;6,000 PSI range &mdash; structural concrete-equivalent performance from native soil and recycled material already on site.</div>
+  </div>
+</section>
+
+
+</div>
+<!-- SECTION 3 VERIFICATION -->
+<section id="verification" class="section section-alt">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">03</div>
+    <div class="eyebrow reveal">03 &mdash; Laboratory verification</div>
+    <h2 class="reveal">Tested under the standards used by state DOTs and the US Army Corps</h2>
+    <p class="lead reveal">These results were produced by independent, accredited laboratories under the same protocols that govern public road certification &mdash; not for marketing purposes.</p>
+    <div class="cred-grid stagger">
+      <div class="cred"><div class="cred-org">Geotechnical Testing Services, Inc.</div><div class="cred-title">AASHTO Accredited &mdash; Yuma, Arizona</div><div class="cred-detail">Over 10 years of laboratory and field testing. Quality System validated by US Army Corps of Engineers Materials Testing Center, 2018. Covers soil, aggregate, asphalt mixture, and concrete test methods.</div></div>
+      <div class="cred"><div class="cred-org">US Army Corps of Engineers</div><div class="cred-title">Materials Testing Center Qualification</div><div class="cred-detail">GTS listed on the Army Corps Materials Testing Center qualified laboratory roster. Validation covers ASTM and AASHTO standard test methods across soil, aggregate, asphalt, and concrete categories.</div></div>
+      <div class="cred"><div class="cred-org">Autonomous University of Sinaloa</div><div class="cred-title">Faculty of Engineering &mdash; Independent study</div><div class="cred-detail">Compressive strength testing per ASTM C-109 and ONNCCE standards. Published at the XXVII International Congress of Scientific Research of the Pacific.</div></div>
+    </div>
+    <h3>Marshall test &mdash; Buckeye, Arizona</h3>
+    <p class="reveal">The Marshall test measures a material's resistance to heavy structural loads. Minimum passing threshold for road-base qualification: 35. The test subject was fine sand with an AASHTO rating of non-plastic &mdash; 0% plasticity, zero cohesion, zero inherent structural integrity. A material engineers reject as completely unusable by default.</p>
+    <div class="tb reveal" id="marshall-test">
+      <div class="tb-label">Marshall test &mdash; Buckeye, AZ fine sand &mdash; plasticity index before and after In-Place BaseGrade treatment. Source: GTS, Inc., AASHTO-accredited laboratory, Yuma, AZ.</div>
+      <div class="tr"><div class="tr-name">Untreated sand<br><span style="font-size:12px;color:rgba(255,255,255,.28);font-style:italic;">Non-plastic. Zero cohesion. Rejected by engineers by default.</span></div><div class="tr-val-wrap"><div class="tr-val">0<em>% plasticity</em></div></div><div class="tr-bar-wrap"><div class="tr-bar bar-rust"></div></div></div>
+      <div class="tr"><div class="tr-name">Minimum passing threshold<br><span style="font-size:12px;color:rgba(255,255,255,.28);font-style:italic;">Required for road-base qualification per AASHTO.</span></div><div class="tr-val-wrap"><div class="tr-val">35<em>% minimum</em></div></div><div class="tr-bar-wrap"><div class="tr-bar bar-bronze"></div></div></div>
+      <div class="tr"><div class="tr-name">In-Place BaseGrade treated<br><span style="font-size:12px;color:rgba(255,255,255,.28);font-style:italic;">Same sand. Same site. Treated and tested.</span></div><div class="tr-val-wrap"><div class="tr-val">38<em>% achieved</em></div></div><div class="tr-bar-wrap"><div class="tr-bar bar-sage"></div></div></div>
+      <div class="tr-axis"><span>0 &mdash; no structural value</span><span>35 &mdash; qualification threshold</span><span>38 &mdash; certified result</span></div>
+    </div>
+    <p class="reveal">A material with zero inherent structural value exceeded the road-base qualification standard after treatment. This is not performance improvement. This is structural transformation of material that would otherwise be rejected and removed from site.</p>
+    <h3>CBR field test &mdash; Cerro Colorado, Peru</h3>
+    <p class="reveal">California Bearing Ratio is the global standard engineers use to certify whether ground can carry heavy traffic loads over time. A score of 100% is a demanding threshold. After treatment to a depth of four inches, the subbase reached 125% CBR. The treated road was then left fully exposed for five months of torrential rainy season with no asphalt or cover. One year later: over 4,000 vehicles per day through seasonal flooding. Five years later: a single superficial crack in the top asphalt layer. No structural deterioration. No reflection cracking from below. Thirty feet away, an untreated section showed extensive pattern cracking and deep recurring potholes &mdash; same climate, same traffic, same environment.</p>
+    <h3>Compressive strength &mdash; Autonomous University of Sinaloa</h3>
+    <p class="reveal">Independent laboratory testing at 0.1% concentration, following ASTM C-109 and ONNCCE standards, at 7, 14, and 28 days of cure.</p>
+    <div class="table-wrap reveal">
+      <table class="lt">
+        <thead><tr><th>Sample</th><th>Cure days</th><th>Avg. MPa</th><th>Avg. kgf/cm&sup2;</th><th>vs. control</th></tr></thead>
+        <tbody>
+          <tr><td>Portland cement &mdash; control</td><td>7</td><td>23</td><td>231</td><td>&mdash;</td></tr>
+          <tr><td>Portland cement &mdash; control</td><td>14</td><td>25</td><td>254</td><td>&mdash;</td></tr>
+          <tr class="hl"><td class="s">Portland + 0.1% In-Place</td><td>7</td><td class="s">45</td><td class="s">457</td><td class="s">+98%</td></tr>
+          <tr class="hl"><td class="s">Portland + 0.1% In-Place</td><td>14</td><td class="s">57</td><td class="s">581</td><td class="s">+129%</td></tr>
+          <tr><td>Portland + 15% silica fume + 0.1% In-Place</td><td>14</td><td>48</td><td>489</td><td>+145%</td></tr>
+          <tr><td>Portland + 15% silica fume + 0.1% In-Place</td><td>28</td><td>53</td><td>544</td><td>+104%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal">These structural gains were produced with 0.1% addition by weight. In-Place-treated samples gain strength faster over the same cure window &mdash; the cross-linking mechanism continues developing structural capacity as cure progresses.</p>
+  </div>
+</section>
+
+
+</div>
+<!-- SECTION 4 FIELD RESULTS -->
+<section id="results" class="section">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">04</div>
+    <div class="eyebrow reveal">04 &mdash; Field results</div>
+    <h2 class="reveal">Three real-world results across soil types and climates</h2>
+    <p class="lead reveal">Laboratory results establish what is possible. Field results establish what is repeatable. Each of these projects used equipment already on site, soil already on site, and crews with no prior In-Place BaseGrade experience.</p>
+    <div class="cs reveal-scale">
+      <div class="cs-head"><span class="cs-loc">Cerro Colorado, Peru</span><span class="cs-type">Subbase construction &mdash; split-road comparison</span></div>
+      <div class="cs-body">
+        <p>Part of the road was treated with In-Place BaseGrade. Part was not. Both sections faced the same climate, the same traffic, and the same five years. The comparison is visible from the road surface.</p>
+        <div class="cs-imgs">
+          <div class="cs-img-slot"><img src="images/peru-before.jpg" alt="Peru before" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">Before construction</div></div></div>
+          <div class="cs-img-slot"><img src="images/peru-untreated-detail.jpg" alt="Peru untreated yr5" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">Untreated &mdash; year 5</div></div></div>
+          <div class="cs-img-slot"><img src="images/peru-treated-detail.jpg" alt="Peru treated yr5" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">Treated &mdash; year 5</div></div></div>
+        </div>
+        <div class="cs-results">
+          <div class="cs-result"><div class="cs-result-val">125%</div><div class="cs-result-label">CBR &mdash; exceeds 100% demanding threshold</div></div>
+          <div class="cs-result"><div class="cs-result-val">5 mo.</div><div class="cs-result-label">Exposed through full rainy season before paving</div></div>
+          <div class="cs-result"><div class="cs-result-val">4,000+</div><div class="cs-result-label">Vehicles per day at year 1</div></div>
+          <div class="cs-result"><div class="cs-result-val">1 crack</div><div class="cs-result-label">Superficial, surface only &mdash; year 5 inspection</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cs reveal-scale">
+      <div class="cs-head"><span class="cs-loc">Prescott, Arizona</span><span class="cs-type">Street construction &mdash; cold applied, standard equipment</span></div>
+      <div class="cs-body">
+        <p>Cold applied with no specialty equipment. Workers in normal field clothing. No hazmat protocols. The road has recorded zero maintenance events in the 18 years since construction. Not reduced maintenance. Zero.</p>
+        <div class="cs-imgs">
+          <div class="cs-img-slot"><img src="images/prescott-before.jpg" alt="Prescott before" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">Before construction</div></div></div>
+          <div class="cs-img-slot"><img src="images/prescott-during.jpg" alt="Prescott during" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">During / after construction</div></div></div>
+          <div class="cs-img-slot"><img src="images/prescott-18yr.jpg" alt="Prescott 18yr" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">Road at 18 years</div></div></div>
+        </div>
+        <div class="cs-results">
+          <div class="cs-result"><div class="cs-result-val">18 yrs</div><div class="cs-result-label">Zero maintenance events recorded</div></div>
+          <div class="cs-result"><div class="cs-result-val">0</div><div class="cs-result-label">Specialty equipment or PPE required</div></div>
+          <div class="cs-result"><div class="cs-result-val">Standard</div><div class="cs-result-label">Field crew &mdash; no prior experience needed</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cs reveal-scale">
+      <div class="cs-head"><span class="cs-loc">South Bend, Indiana</span><span class="cs-type">Full depth reclamation &mdash; 1 mile</span></div>
+      <div class="cs-body">
+        <p>Completely failed road. Existing asphalt broken up and milled. Broken surface and underlying soil mixed into a single homogeneous blend, treated, graded, and compacted. No specialty contractors. No asphalt plant. No imported aggregate. Start to finish in two days.</p>
+        <div class="cs-imgs">
+          <div class="cs-img-slot"><img src="images/southbend-before.jpg" alt="South Bend before" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">Before &mdash; failed road</div></div></div>
+          <div class="cs-img-slot"><img src="images/southbend-during.jpg" alt="South Bend during" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">During reclamation</div></div></div>
+          <div class="cs-img-slot"><img src="images/southbend-after.jpg" alt="South Bend after" onerror="this.style.display='none'"><div class="cs-img-ph"><div class="cs-img-ph-icon">&#128247;</div><div class="cs-img-ph-label">After completion</div></div></div>
+        </div>
+        <div class="cs-results">
+          <div class="cs-result"><div class="cs-result-val">2 days</div><div class="cs-result-label">Start to finish &mdash; 1 mile complete</div></div>
+          <div class="cs-result"><div class="cs-result-val">24 hrs</div><div class="cs-result-label">Base ready for chip seal after treatment</div></div>
+          <div class="cs-result"><div class="cs-result-val">0</div><div class="cs-result-label">Specialty contractors, asphalt plant, or imported aggregate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- SECTION 5 APPLICATIONS -->
+<section id="applications" class="section section-dark">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">05</div>
+    <div class="eyebrow reveal">05 &mdash; Applications</div>
+    <h2 class="reveal">From subgrade to structural slab &mdash; one mechanism, every layer</h2>
+    <p class="lead reveal">The same cross-linking, load-distributing mechanism applies across the full range of infrastructure construction contexts.</p>
+    <h3>Full depth reclamation</h3><p class="reveal">Failed asphalt is broken up and milled. The broken surface and underlying soil are mixed into a single homogeneous blend, treated, graded, and compacted. Ready for wear course in 24 hours. A road that previously needed four inches of asphalt can be built with as little as one and a half inches because the foundation is now structurally sound.</p>
+    <h3>Native soil base construction</h3><p class="reveal">Where no road exists, or where the subgrade needs structural reinforcement, In-Place BaseGrade is applied directly to native soil. No excavation. No imported aggregate. The material already there becomes the engineered foundation. For local and rural roads, chip seal alone is often sufficient as the wear course.</p>
+    <h3>Building foundations, slabs, and footings</h3><p class="reveal">Stabilizing indigenous soils beneath building slabs eliminates or significantly reduces the need for post-tensioned designs on expansive soils. Applied to footing zones, increased soil bearing pressure allows wall sizing to be optimized &mdash; reducing concrete and reinforcing steel requirements.</p>
+    <h3>Airport runways and taxiways</h3><p class="reveal">Strengthens soils supporting runway bases and subgrades to handle repeated impact loads from aircraft touchdowns and emergency landings, including stabilization of blowing sand areas that create Bird Air Strike Hazards around runway clear zones.</p>
+    <h3>Dust control and erosion control</h3><p class="reveal">The same cross-linking that creates structural capacity bonds fine particles against wind and water movement. Mining and construction operations previously shut down by air toxicity complaints have been restarted using In-Place BaseGrade for dust suppression.</p>
+    <h3>Pipeline backfill and buried utilities</h3><p class="reveal">Applied without mechanical compaction in encapsulation mode, In-Place BaseGrade creates a stabilized, protective zone around buried infrastructure resistant to settlement and erosion across the operational life of the pipeline or utility.</p>
+  </div>
+</section>
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- SECTION 6 COMPARISON -->
+<section id="comparison" class="section section-alt">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">06</div>
+    <div class="eyebrow reveal">06 &mdash; Comparative performance</div>
+    <h2 class="reveal">Against every alternative in this category</h2>
+    <p class="lead reveal">The structural mechanism is different, the failure mode is different, and the lifecycle economics are different.</p>
+    <div class="compare-wrap reveal">
+      <table class="ct">
+        <thead><tr><th>Factor</th><th>In-Place BaseGrade</th><th>Portland cement</th><th>Lime</th><th>Foamed asphalt / FDR emulsion</th></tr></thead>
+        <tbody>
+          <tr><td>Structural mechanism</td><td class="good">Cross-linking and load distribution &mdash; semi-flexible, non-brittle</td><td class="bad">Chemical hydration &mdash; rigid, brittle matrix</td><td class="bad">Chemical reaction &mdash; initial rigidity, degrades as lime decomposes</td><td class="neutral">Mechanical binding &mdash; varies with RAP quality</td></tr>
+          <tr><td>Reflective cracking risk</td><td class="good">Minimal &mdash; layer absorbs load and returns to form</td><td class="bad">High &mdash; brittle matrix cracks under thermal and load cycling</td><td class="bad">Moderate to high &mdash; brittleness increases over time</td><td class="neutral">Moderate &mdash; depends on mix design</td></tr>
+          <tr><td>Soil type compatibility</td><td class="good">Full AASHTO spectrum &mdash; windblown sand to expansive clay</td><td class="neutral">Requires engineered aggregate mix design</td><td class="neutral">Best with clay soils; poor with sands</td><td class="neutral">RAP and dense-graded aggregate; limited native soil use</td></tr>
+          <tr><td>End-of-life treatment</td><td class="good">Reclaim and retreat &mdash; same material, same equipment. No excavation.</td><td class="bad">Excavate, haul, dispose, import, rebuild</td><td class="bad">Excavate, haul, dispose, import, rebuild</td><td class="neutral">Partial reclaim possible; material loss typical</td></tr>
+          <tr><td>Environmental profile</td><td class="good">Zero FOC. Aqueous-based. No VOCs. No petroleum. Verified safe for aquatic species, soil ecology, and groundwater.</td><td class="neutral">Low hazard; dust protocols during application</td><td class="bad">Caustic; PPE required; exothermic reaction risk</td><td class="bad">Petroleum-based; hydrocarbon concerns near sensitive environments</td></tr>
+          <tr><td>Return to traffic</td><td class="good">Same day; 24&ndash;36 hours cure in arid conditions</td><td class="bad">3&ndash;7 days minimum</td><td class="neutral">24&ndash;72 hours; weather-dependent</td><td class="good">Rapid; mix design dependent</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- SECTION 7 ECONOMICS -->
+<section id="economics" class="section section-earth">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">07</div>
+    <div class="eyebrow reveal">07 &mdash; Project economics</div>
+    <h2 class="reveal">The savings compound across every layer</h2>
+    <p class="lead reveal">Each layer of the road cross-section carries its own cost reduction when In-Place BaseGrade is specified at the subgrade.</p>
+    <h3>Subgrade</h3><p class="reveal">Treating existing soil in place rather than excavating and replacing it eliminates 80&ndash;90% of excavation and replacement costs, delivering 24&ndash;36% savings on total project cost from this layer alone.</p>
+    <h3>Subbase</h3><p class="reveal">Bonding existing particles together at the cross-linking level creates a unified, stronger layer using standard equipment. Material cost reduction: 40&ndash;60%. Total project savings from subbase: 8&ndash;15%.</p>
+    <h3>Base course</h3><p class="reveal">Local stone or recycled material replaces premium processed aggregate from distant quarries. Using 50&ndash;70% less expensive local material saves 7.5&ndash;14% of total project cost while delivering superior structural performance.</p>
+    <h3>Surface layer</h3><p class="reveal">A genuinely load-bearing foundation means the wear course can be dramatically thinner. For rural roads, chip seal frequently replaces asphalt entirely. Where asphalt is required, 1.5 inches replaces 4 inches. Surface material cost reduction: 60&ndash;80% for rural roads.</p>
+    <div class="data-grid stagger">
+      <div class="dc dc-dark reveal"><div class="dc-num">20&ndash;40%</div><div class="dc-label">Total project cost reduction</div></div>
+      <div class="dc dc-dark reveal"><div class="dc-num">2 days</div><div class="dc-label">South Bend, IN &mdash; 1-mile FDR start to finish</div></div>
+      <div class="dc dc-dark reveal"><div class="dc-num">40%+</div><div class="dc-label">Longer infrastructure lifecycle with reduced maintenance</div></div>
+      <div class="dc dc-dark reveal"><div class="dc-num">0</div><div class="dc-label">Imported aggregate required in treated-soil applications</div></div>
+    </div>
+  </div>
+</section>
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- SECTION 8 PROCESS -->
+<section id="process" class="section">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">08</div>
+    <div class="eyebrow reveal">08 &mdash; Application process</div>
+    <h2 class="reveal">No new equipment. No new training. No specialty crew.</h2>
+    <p class="lead reveal">In-Place BaseGrade is applied using the equipment already on site, integrating into existing construction workflows without disruption.</p>
+    <div class="ps-wrap">
+      <div class="ps reveal"><div class="ps-num">1</div><div><div class="ps-title">Soil sampling and mix design</div><div class="ps-desc">Site soil samples analyzed to determine required concentration and formulation. Standard practice for any road application design specification.</div></div></div>
+      <div class="ps reveal"><div class="ps-num">2</div><div><div class="ps-title">Dilution and preparation</div><div class="ps-desc">Concentrate added to a standard water truck at project-specific dilution ratios, circulated for a minimum of 10 minutes. No heating. No specialty equipment. Cleanup with plain water.</div></div></div>
+      <div class="ps reveal"><div class="ps-num">3</div><div><div class="ps-title">Scarify and apply</div><div class="ps-desc">Existing surface is scarified. The In-Place BaseGrade solution is sprayed onto the scarified surface. Optimal structural results at 6&ndash;12 inch treatment depths depending on project requirements.</div></div></div>
+      <div class="ps reveal"><div class="ps-num">4</div><div><div class="ps-title">Blend, grade, and compact</div><div class="ps-desc">Motor graders blend the solution into native soil and grade to project specifications. Compacted to 98% density using conventional vibratory rollers. Target moisture content 8&ndash;13% for optimal cross-linking.</div></div></div>
+      <div class="ps reveal"><div class="ps-num">5</div><div><div class="ps-title">Cure and surface</div><div class="ps-desc">Natural drying in 24&ndash;36 hours in arid conditions. Wear course or sealer applied after curing is confirmed. When the road eventually needs attention, the base is reclaimed and retreated &mdash; same material, same equipment, same process. No excavation.</div></div></div>
+    </div>
+    <div class="hbox reveal">Ships in 250-gallon IBC commercial totes. Railroad tanker delivery available at 20,000-gallon volume. Shelf life exceeds one year in shipping totes. Not classified as a hazardous material by the US Department of Transportation.</div>
+    <h3>Equipment already on site</h3>
+    <div class="sr reveal"><span class="sr-label">Primary mixing and application</span><span class="sr-val">Standard water truck, 2,000&ndash;5,000 gal with recirculation pump</span></div>
+    <div class="sr reveal"><span class="sr-label">Reclamation and FDR</span><span class="sr-val">Grinder, milling reclaimer, or recycler</span></div>
+    <div class="sr reveal"><span class="sr-label">Compaction</span><span class="sr-val">84" pad foot compactor + smooth drum compactor</span></div>
+    <div class="sr reveal"><span class="sr-label">Grading</span><span class="sr-val">Motor grader of appropriate capacity</span></div>
+    <div class="sr reveal"><span class="sr-label">Protective equipment</span><span class="sr-val">Standard field clothing &mdash; no hazmat PPE required</span></div>
+  </div>
+</section>
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- SECTION 9 ENVIRONMENTAL -->
+<section id="environmental" class="section section-alt">
+  <div class="container section-num-outer">
+    <div class="section-ghost-num">09</div>
+    <div class="eyebrow reveal">09 &mdash; Environmental and safety profile</div>
+    <h2 class="reveal">The most thoroughly tested ecological record in this category</h2>
+    <p class="lead reveal">Zero FOC rating. No hazmat protocols. No regulatory flags. Workers handle it bare-handed in the field. It cleans up with water.</p>
+    <div class="table-wrap reveal">
+      <table class="lt">
+        <thead><tr><th>Test organism</th><th>Test type</th><th>Result</th><th>Assessment</th></tr></thead>
+        <tbody>
+          <tr><td>Earthworm</td><td>7-day and 14-day LC50</td><td class="s">10,000 mg/L</td><td>Safe &mdash; soil ecology</td></tr>
+          <tr><td>Daphnia Magna</td><td>48-hr EC50</td><td class="s">2,732 mg/L</td><td>Safe &mdash; aquatic invertebrate</td></tr>
+          <tr><td>Fathead minnow</td><td>48-hr LC50</td><td class="s">4,925 mg/L</td><td>Safe &mdash; freshwater fish</td></tr>
+          <tr><td>Bluegill sunfish</td><td>LC50</td><td class="s">10 mg/L</td><td>Safe &mdash; freshwater fish</td></tr>
+          <tr><td>Green alga</td><td>72-hr LC50</td><td class="s">190 mg/L</td><td>Safe &mdash; aquatic plant life</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal">Aqueous-based with modified macro-molecular binding agents. No petroleum additives. No volatile organic compounds. No components listed by IARC, NTP, or OSHA as carcinogens. Biodegradability per OECD 302B: 90%. In vitro mutagenicity (Ames Test): negative. In vivo mutagenicity (mouse micronucleus): negative.</p>
+    <p class="reveal">Unlike petroleum-based paving emulsions, there is no risk of groundwater contamination from hydrocarbon-based products. No other product in this category carries an equivalent record across aquatic species, soil ecology, and groundwater safety.</p>
+  </div>
+</section>
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="container calc-inner">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--bronze-light);">Project savings estimator</div>
+      <div class="calc-embed-title">Calculate your <em>actual savings</em></div>
+      <p class="calc-embed-sub">Enter your project dimensions, soil type, and local costs. All defaults are sourced from published government and industry data. Every field is editable.</p>
+      <a href="https://danknowsaguy-web.github.io/InPlaceCalculator/" target="_blank" class="calc-embed-link">Open calculator in full screen &#8599;</a>
+    </div>
+    <div class="calc-iframe-wrap reveal">
+      <iframe src="https://danknowsaguy-web.github.io/InPlaceCalculator/" title="In-Place BaseGrade Project Savings Estimator" loading="lazy"></iframe>
+    </div>
+    <p class="calc-mobile-note">For the best experience on mobile, <a href="https://danknowsaguy-web.github.io/InPlaceCalculator/" target="_blank">open the calculator in a new tab</a>.</p>
+  </div>
+</section>
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- OFFER CLOSE -->
+<section id="offer">
+  <div class="container offer-inner">
+    <div class="eyebrow" style="color:var(--bronze-light);">The next step</div>
+    <h2 class="reveal">The only question is which project you want to prove it on <em>first.</em></h2>
+    <p class="lead reveal">In-Place BaseGrade is not onboarding hundreds of new partners at once. The engineering team works directly with a limited number of projects each quarter to ensure the site assessment, mix design, and application are done right.</p>
+    <div class="offer-grid stagger">
+      <div class="offer-card">
+        <div class="offer-badge">Option one</div>
+        <div class="offer-title">Site assessment and specification brief</div>
+        <div class="offer-desc">For engineers and DOT specifiers who need a verified technical basis before writing In-Place BaseGrade into a project specification.</div>
+        <div class="offer-items">
+          <div class="offer-item">Soil sample analysis and mix design for your specific site conditions</div>
+          <div class="offer-item">Performance projection based on your soil classification and traffic loads</div>
+          <div class="offer-item">Specification language ready for inclusion in project documents</div>
+          <div class="offer-item">Technical support through bid and construction phases</div>
+        </div>
+      </div>
+      <div class="offer-card featured">
+        <div class="offer-badge">Option two &mdash; recommended first step</div>
+        <div class="offer-title">Pilot project &mdash; first application at no material cost</div>
+        <div class="offer-desc">For public works directors and contractors who want documented performance data from their own soil conditions before committing to a full program.</div>
+        <div class="offer-items">
+          <div class="offer-item">In-Place BaseGrade material included in your project order</div>
+          <div class="offer-item">Engineering team on site for mix design and application oversight</div>
+          <div class="offer-item">Independent geotechnical testing and CBR certification of results</div>
+          <div class="offer-item">Full performance documentation usable for future program justification</div>
+          <div class="offer-item">Conditional rollout agreement available upon pilot completion</div>
+        </div>
+      </div>
+    </div>
+    <div class="offer-cta-block reveal">
+      <div class="offer-cta-text">
+        <div class="offer-cta-headline">Schedule a 20-minute site conversation</div>
+        <div class="offer-cta-sub">Bring your soil conditions, your project scope, and your maintenance numbers. We will tell you in twenty minutes whether In-Place BaseGrade is the right fit and what a pilot on your site would look like.</div>
+      </div>
+      <a href="#" class="offer-cta-btn">Request site assessment &rarr;</a>
+    </div>
+    <div class="offer-guarantee reveal">
+      <div class="offer-guarantee-badge">Our guarantee</div>
+      <p class="offer-guarantee-statement">Every pilot includes on-site engineering oversight, independent geotechnical testing, and CBR certification &mdash; included in your project order at no additional line-item cost. If the certified result does not confirm structural improvement, we reimburse the full cost of verification. The structural performance either shows up in the data or we cover the test.</p>
+      <p class="offer-guarantee-note">Pilots require a minimum project order. Guarantee applies to supervised pilot projects conducted under In-Place BaseGrade engineering oversight. Contact us to confirm your site qualifies.</p>
+    </div>
+    <div class="offer-scarcity">Due to engineering team capacity &mdash; 3 new pilot projects accepted per quarter</div>
+  </div>
+</section>
+<div class="layer-stripe" aria-hidden="true">
+  <span class="ls1"></span>
+  <span class="ls2"></span>
+  <span class="ls3"></span>
+  <span class="ls4"></span>
+  <span class="ls5"></span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">In-Place <em>BaseGrade</em></div>
+        <div class="footer-tag">The ground beneath your project is not your greatest liability. It is your greatest asset.</div>
+        <div class="footer-cred">All performance data verified by AASHTO-accredited, Army Corps-qualified laboratories</div>
+      </div>
+      <div class="footer-disclaimer">Performance is contingent on site soil analysis, prevailing weather conditions, and application purpose. All claims should be confirmed by qualified civil engineers prior to implementation decisions. Site-specific soil conditions and project requirements will significantly impact actual results.</div>
+    </div>
+    <div class="footer-copy">&copy; In-Place BaseGrade &mdash; All rights reserved</div>
+  </div>
+</footer>
+
+<script>
+function toggleMobile(){document.getElementById('nav-mobile').classList.toggle('open');}
+function closeMobile(){document.getElementById('nav-mobile').classList.remove('open');}
+
+var logoImg=document.getElementById('nav-logo-img');
+if(logoImg){logoImg.onload=function(){logoImg.classList.add('loaded');};logoImg.onerror=function(){logoImg.style.display='none';};}
+
+/* COVER ENTRANCE */
+var coverIds=['ce','ch1','cs','cslider','cstats'];
+coverIds.forEach(function(id){var el=document.getElementById(id);if(el){el.style.opacity='0';el.style.transition='opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1)';}});
+var ch1=document.getElementById('ch1');if(ch1)ch1.style.transform='scale(.96)';
+var ce=document.getElementById('ce');if(ce)ce.style.transform='translateX(-20px)';
+
+function runCoverEntrance(){
+  var seq=[
+    {id:'ce',delay:0},{id:'ch1',delay:160},{id:'cs',delay:300},
+    {id:'cr',delay:440},{id:'cslider',delay:580},{id:'cstats',delay:760}
+  ];
+  seq.forEach(function(s){
+    setTimeout(function(){
+      var el=document.getElementById(s.id);
+      if(!el)return;
+      el.style.opacity='1';
+      el.style.transform='none';
+      if(s.id==='cr'){var cr=document.getElementById('cr');if(cr)cr.classList.add('visible');}
+      if(s.id==='cstats'){var st=document.querySelector('#cstats .stagger');if(st)st.classList.add('visible');}
+    },s.delay);
+  });
+  setTimeout(function(){
+    var cs=document.getElementById('cover-stripe');
+    if(cs)cs.classList.add('visible');
+  },200);
+}
+
+/* SCROLL REVEAL */
+function initReveal(){
+  var els=document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.stagger');
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){if(coverIds.indexOf(el.id)===-1)obs.observe(el);});
+}
+
+/* MARSHALL BARS */
+function initMarshall(){
+  var tb=document.getElementById('marshall-test');
+  if(!tb)return;
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        setTimeout(function(){ tb.classList.add('animated'); }, 220);
+      }
+    });
+  },{threshold:0.4}).observe(tb);
+}
+
+/* SLIDER */
+var sliderRafIds = {};
+function updateCoverSlider(){
+  var slider=document.getElementById('cover-miles-slider');
+  var milesEl=document.getElementById('cover-slider-miles');
+  var lowEl=document.getElementById('cover-slider-low');
+  var highEl=document.getElementById('cover-slider-high');
+  if(!slider||!milesEl||!lowEl||!highEl)return;
+  var miles=parseInt(slider.value);
+  /* cancel any running animations before starting new ones */
+  if(sliderRafIds.miles) cancelAnimationFrame(sliderRafIds.miles);
+  if(sliderRafIds.low)   cancelAnimationFrame(sliderRafIds.low);
+  if(sliderRafIds.high)  cancelAnimationFrame(sliderRafIds.high);
+  sliderRafIds.miles = animCount(milesEl, miles, true);
+  sliderRafIds.low   = animCount(lowEl,  miles * 500000,  false);
+  sliderRafIds.high  = animCount(highEl, miles * 1500000, false);
+}
+function animCount(el, target, isMiles){
+  var start=null, dur=280;
+  var id;
+  function step(ts){
+    if(!start) start=ts;
+    var p=Math.min((ts-start)/dur,1);
+    var e=1-Math.pow(1-p,3);
+    var v=Math.round(e*target);
+    el.textContent=isMiles?(v.toLocaleString()+(v===1?' mile':' miles')):fmtM(v);
+    if(p<1){ id=requestAnimationFrame(step); return id; }
+  }
+  id=requestAnimationFrame(step);
+  return id;
+}
+function fmtM(n){if(n>=1000000)return'$'+(Math.round(n/100000)/10).toFixed(1)+'M';if(n>=1000)return'$'+Math.round(n/1000)+'K';return'$'+Math.round(n).toLocaleString();}
+
+/* PARALLAX HERO */
+function initParallax(){
+  var hs=document.getElementById('hero-split');
+  if(!hs)return;
+  var d=hs.querySelector('.hero-damaged'),i=hs.querySelector('.hero-intact');
+  if(!d||!i)return;
+  var tick=false;
+  window.addEventListener('scroll',function(){
+    if(!tick){requestAnimationFrame(function(){
+      var r=hs.getBoundingClientRect(),vh=window.innerHeight;
+      var p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+      var o=(p-.5)*18;
+      d.style.transform='translateX('+(-o)+'px)';
+      i.style.transform='translateX('+(o)+'px)';
+      tick=false;
+    });tick=true;}
+  },{passive:true});
+}
+
+/* GHOST NUMBER PARALLAX — section numbers drift upward as you scroll */
+function initGhostParallax(){
+  var ghosts = document.querySelectorAll('.section-ghost-num');
+  if(!ghosts.length) return;
+  var tick = false;
+  window.addEventListener('scroll', function(){
+    if(!tick){
+      requestAnimationFrame(function(){
+        var scrollY = window.scrollY;
+        ghosts.forEach(function(g){
+          var rect = g.parentElement.getBoundingClientRect();
+          var vh = window.innerHeight;
+          /* how far through the section are we — 0 at top, 1 at bottom */
+          var prog = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+          /* drift upward at 22% of scroll speed — feels like depth behind content */
+          g.style.transform = 'translateY(' + (-prog * 60) + 'px)';
+        });
+        tick = false;
+      });
+      tick = true;
+    }
+  }, {passive:true});
+}
+
+/* COVER STAT COUNT-UP — numbers tick up from zero on load */
+function initStatCountUp(){
+  var stats = [
+    { el: document.querySelector('.cover-stat:nth-child(1) .cover-stat-num'), target: 125, suffix: '%', delay: 400 },
+    { el: document.querySelector('.cover-stat:nth-child(2) .cover-stat-num'), target: 10,  suffix: '+', delay: 700 },
+    { el: document.querySelector('.cover-stat:nth-child(3) .cover-stat-num'), target: 18,  suffix: '',  delay: 1050 }
+  ];
+  stats.forEach(function(s){
+    if(!s.el) return;
+    var original = s.el.innerHTML;
+    setTimeout(function(){
+      var start = null;
+      var dur = 1600;
+      requestAnimationFrame(function step(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        /* ease out cubic */
+        var e = 1 - Math.pow(1 - p, 3);
+        var val = Math.round(e * s.target);
+        /* preserve inner spans (YRS, upto) — only replace the text node */
+        var firstText = s.el.firstChild;
+        if(firstText && firstText.nodeType === 3){
+          firstText.textContent = val + s.suffix + ' ';
+        }
+        if(p < 1) requestAnimationFrame(step);
+        else {
+          /* restore original HTML once complete to preserve spans */
+          s.el.innerHTML = original;
+        }
+      });
+    }, s.delay);
+  });
+}
+
+window.addEventListener('load', function(){
+  runCoverEntrance();
+  initReveal();
+  initMarshall();
+  updateCoverSlider();
+  initParallax();
+  initGhostParallax();
+  initStatCountUp();
+});
+</script>
+
+<!-- FLOATING ACTION BUTTON -->
+<a href="sms:+18647770688?body=Hi%20Dan%20-%20I%20was%20reviewing%20the%20In-Place%20BaseGrade%20technical%20dossier%20and%20I%27d%20like%20to%20discuss%20a%20potential%20project.%20Can%20we%20connect%3F"
+   class="fab"
+   aria-label="Text a Strategist"
+   role="button">
+  <span class="fab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+  <span class="fab-text">
+    <span class="fab-label">Text a Strategist</span>
+    <span class="fab-sublabel">Get project guidance</span>
+  </span>
+</a>
+</body>
+</html>
